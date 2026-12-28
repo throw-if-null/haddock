@@ -26,7 +26,16 @@ Apply it also when you write, edit, or review:
 Do not apply it to quoted third-party text, reproduced command output, generated files,
 vendored code, or license text.
 
-Project instructions and established project conventions take precedence over this skill.
+Loaded instructions and established project conventions take precedence over this skill. An
+instruction can change a term, a style rule, or any other rule in this skill. When two
+sources conflict, use the first one in this list that covers the subject:
+
+1. The user's request.
+2. Uncommitted instructions for the project, for example `CLAUDE.local.md`.
+3. Committed project instructions, the project's glossary, and established conventions.
+4. Instructions from a directory above the repository, for example a directory that holds
+   the repositories of one organization. The nearest directory comes first.
+5. The user's global instructions.
 
 ## Workflow
 
@@ -165,6 +174,22 @@ When you change code, reconsider its comments:
 - Distinguish facts, requirements, assumptions, and recommendations when the distinction
   affects a decision.
 - Match the terminology, heading style, and formatting of the surrounding document.
+
+## Corrections from the user
+
+When the user corrects a term or a phrasing, apply the correction within the scope of the
+task. When the correction also applies to future text, propose an entry that records it:
+
+- State the exact entry and the file for it. For a project convention, use the project's
+  glossary or terminology section. When the project has neither, use its agent instruction
+  file, for example `AGENTS.md` or `CLAUDE.md`.
+- For a personal or organization preference, use an instruction file that the project does
+  not commit. See the list in [Scope](#scope).
+- When the correction does not show whether it is a project convention or a preference, ask.
+- Write the entry only after the user approves it. A request to record the correction is
+  approval.
+- Do not propose an entry when the correction applies to one passage only, or when the
+  project already records it.
 
 ## Examples
 

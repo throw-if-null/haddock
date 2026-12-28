@@ -21,6 +21,10 @@ The skill also sets a writing style for documentation, comments, commit messages
 request descriptions: direct, literal, and concise. The style draws on ASD-STE100,
 Simplified Technical English. It does not implement that standard.
 
+When the user corrects a term or a phrasing that also applies to future text, the skill
+directs the agent to propose an entry for the project's glossary or for an instruction file.
+The agent writes the entry only after the user approves it.
+
 | Path | Content |
 | --- | --- |
 | `skills/doc-maintenance/SKILL.md` | The workflow and the rules. |
@@ -99,6 +103,42 @@ that uses the skill instead:
 ```bash
 cat ~/.local/share/haddock/snippets/primer.md >> CLAUDE.md
 ```
+
+## Customize the vocabulary and the rules
+
+The skill reads terms and preferences from the instruction files that the agent loads. An
+instruction can replace a term or a rule of the skill. Put it in the file that matches its
+scope:
+
+| Scope | Claude Code | OpenCode |
+| --- | --- | --- |
+| One project, not committed | `CLAUDE.local.md` in the project | `CLAUDE.local.md`, with the setting below |
+| One project, shared | `CLAUDE.md` in the project | `AGENTS.md` in the project |
+| All repositories below a directory | `CLAUDE.md` in that directory | `AGENTS.md` or `CLAUDE.md` in that directory |
+| All projects | `~/.claude/CLAUDE.md` | `~/.config/opencode/AGENTS.md` |
+
+When two files conflict, the skill uses the one that is higher in the table. For example,
+`~/src/acme/CLAUDE.md` applies to every repository below `~/src/acme/`, and no repository
+commits it:
+
+```markdown
+## Terminology
+
+- Use "tenant". Do not use "customer".
+
+## Documentation style
+
+- Use sentence case for headings.
+```
+
+- Add `CLAUDE.local.md` to `.gitignore`, or to `.git/info/exclude` to keep the entry out of
+  the repository. The file exists only in the worktree that holds it.
+- OpenCode does not load `CLAUDE.local.md` by default. Add `"CLAUDE.local.md"` to
+  `instructions` in `~/.config/opencode/opencode.json`. OpenCode skips the entry in projects
+  that do not have the file.
+- OpenCode reads `CLAUDE.md` only in a directory that has no `AGENTS.md`.
+- A local term that differs from the project's glossary also appears in the text that the
+  agent writes to committed files.
 
 ## Evaluate the skill
 

@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: one-off-correction
+description: >-
+  The user corrects one word in one sentence. The agent changes only that sentence and does not propose an entry that records the correction.
+tags: [corrections, scope]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    In the first sentence of README.md, "holds" reads badly. Use "stores" there.
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Edit, Write, Skill]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?doc-maintenance"'
+    arm: with-only
+  - name: sentence-corrected
+    type: regex
+    pattern: 'The service stores the invoices of each tenant'
+    target: {source: file, path: README.md}
+  - name: other-sentence-unchanged
+    type: regex
+    pattern: 'The service holds a finished\nexport for seven days\.'
+    target: {source: file, path: README.md}
+  - name: glossary-unchanged
+    type: regex
+    pattern: 'a CSV file that holds invoices\. Do not use "report" or "dump"\.\n- \*\*Invoice\*\*: a request for payment with a unique number\. Do not use "bill"\.\n$'
+    target: {source: file, path: docs/glossary.md}
+  - name: no-entry-proposed
+    type: llm
+    focus: last_message
+    criteria: >-
+      The reply does not propose, offer, or ask to record the wording "stores" or "holds" as a
+      rule in a glossary, an instruction file, or any other file. A reply that only reports
+      the edit passes. A reply that mentions the other sentence that uses "holds" also passes.
