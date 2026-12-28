@@ -16,4 +16,6 @@ before you write or edit prose.
 ## Constraints
 
 - Do not add a rule, remove a rule, or change a rule's behavior without a request.
-- Do not mention other agents. The skill targets Claude Code only.
+- The skill targets Claude Code and OpenCode. Do not mention other agents.
+- Keep the trigger conditions in the `description` of the skill. OpenCode does not show
+  `when_to_use` to the model.

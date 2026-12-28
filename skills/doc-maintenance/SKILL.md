@@ -1,7 +1,6 @@
 ---
 name: doc-maintenance
-description: Keep code comments, docstrings, and documentation accurate when code changes. Update, consolidate, or delete the prose that a change makes wrong or redundant, and write documentation that is direct, concise, and free of change history.
-when_to_use: Use whenever you edit code (a feature, bug fix, refactor, rename, optimization, or removal), even when the user asks only for the code change and does not mention documentation or comments. Also use it before you write or edit a README, docs/ page, runbook, ADR, CLAUDE.md, code comment, docstring, commit message, or pull request description, and when you review prose or comments for clarity, concision, duplication, or outdated content.
+description: Keep code comments, docstrings, and documentation accurate when code changes. Update, consolidate, or delete the prose that a change makes wrong or redundant, and write documentation that is direct, concise, and free of change history. Use whenever you edit code (a feature, bug fix, refactor, rename, optimization, or removal), even when the user asks only for the code change and does not mention documentation or comments. Also use it before you write or edit a README, docs/ page, runbook, ADR, CLAUDE.md, AGENTS.md, code comment, docstring, commit message, or pull request description, and when you review prose or comments for clarity, concision, duplication, or outdated content.
 ---
 
 # Documentation maintenance
@@ -18,7 +17,7 @@ docstrings, and documents wrong or redundant.
 
 Apply it also when you write, edit, or review:
 
-- READMEs, `docs/` pages, runbooks, ADRs, and `CLAUDE.md` files.
+- READMEs, `docs/` pages, runbooks, ADRs, `CLAUDE.md` files, and `AGENTS.md` files.
 - Code comments and docstrings.
 - Commit messages and pull request descriptions. The [writing style](#writing-style)
   applies to them. The [current-state rules](#describe-the-current-system) do not, because
