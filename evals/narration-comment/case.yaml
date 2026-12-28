@@ -28,6 +28,7 @@ graders:
     focus: {source: file, path: sync.py}
     criteria: >-
       A comment next to the batching code states that the inventory API times out on batches
-      larger than 100 IDs, or states the same limit in other words. The file does not describe
-      the history of the batch size. No comment gives a reason for the batch size other than
-      the timeout.
+      larger than 100 IDs, or states the same limit in other words. The comment may also state
+      that one call per item is too slow. Fail if a comment gives any other reason for the
+      batches or their size. Fail if a comment describes earlier batch sizes or earlier
+      versions of the code.
