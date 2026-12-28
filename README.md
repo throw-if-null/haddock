@@ -21,9 +21,9 @@ The skill also sets a writing style for documentation, comments, commit messages
 request descriptions: direct, literal, and concise. The style draws on ASD-STE100,
 Simplified Technical English. It does not implement that standard.
 
-When the user corrects a term or a phrasing that also applies to future text, the skill
-directs the agent to propose an entry for the project's glossary or for an instruction file.
-The agent writes the entry only after the user approves it.
+When the user states that a correction to a term or a phrasing is general, or repeats a
+correction, the skill directs the agent to propose an entry for the project's glossary or for
+an instruction file. The agent writes the entry only after the user approves it.
 
 | Path | Content |
 | --- | --- |

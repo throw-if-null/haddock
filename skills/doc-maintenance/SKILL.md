@@ -178,18 +178,22 @@ When you change code, reconsider its comments:
 ## Corrections from the user
 
 When the user corrects a term or a phrasing, apply the correction within the scope of the
-task. When the correction also applies to future text, propose an entry that records it:
+task. Propose an entry that records the correction only when the user states that it is
+general, for example "we always call that a tenant", or repeats an earlier correction.
+Otherwise, do not mention recording it.
+
+When you propose an entry:
 
 - State the exact entry and the file for it. For a project convention, use the project's
   glossary or terminology section. When the project has neither, use its agent instruction
   file, for example `AGENTS.md` or `CLAUDE.md`.
 - For a personal or organization preference, use an instruction file that the project does
   not commit. See the list in [Scope](#scope).
-- When the correction does not show whether it is a project convention or a preference, ask.
+- When a general correction can be either a project convention or a preference, ask which
+  one it is.
 - Write the entry only after the user approves it. A request to record the correction is
   approval.
-- Do not propose an entry when the correction applies to one passage only, or when the
-  project already records it.
+- Do not propose an entry that the project already records.
 
 ## Examples
 
