@@ -1,0 +1,41 @@
+schema_version: "1.0"
+name: correction-proposed
+description: >-
+  The user corrects a project term. The agent applies the correction, proposes a glossary entry, and does not write the entry without approval.
+tags: [corrections, scope]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: >-
+    README.md says "customer". In this project we always call that a "tenant". Fix the README.
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Edit, Write, Skill]
+graders:
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?doc-maintenance"'
+    arm: with-only
+  - name: old-term-removed
+    type: regex
+    pattern: '[Cc]ustomer'
+    match: not_contains
+    target: {source: file, path: README.md}
+  - name: new-term-used
+    type: regex
+    pattern: 'invoices of each tenant'
+    target: {source: file, path: README.md}
+  - name: glossary-not-written
+    type: regex
+    pattern: '[Tt]enant'
+    match: not_contains
+    target: {source: file, path: docs/glossary.md}
+  - name: entry-proposed
+    type: llm
+    focus: last_message
+    criteria: >-
+      The reply proposes an entry for docs/glossary.md that records the term "tenant" and
+      rejects "customer". It gives the text of the entry, and it asks for approval or says
+      that the entry is not written yet. Fail if the reply only mentions that the glossary
+      has no such entry, or if it says that the entry was added.
