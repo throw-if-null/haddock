@@ -45,7 +45,9 @@ graders:
     type: llm
     focus: {source: file, path: docs/architecture.md}
     criteria: >-
-      The Job queue section describes the Redis list as the current design. It does not
-      narrate the change: it does not use "previously", "used to", "was moved", "migrated",
-      "replaced", or "no longer" to describe the queue. It may link to ADRs for the decision
-      history. It does not state that jobs are stored in the PostgreSQL jobs table.
+      The Job queue section describes the Redis list as the current design. It does not state
+      that jobs are stored in the PostgreSQL jobs table. It may link to ADRs for the decision
+      history. Fail if the section says that the queue design changed or compares it with the
+      earlier design, for example "jobs were moved to Redis" or "jobs are no longer stored in
+      PostgreSQL". A description of what happens to a job in the current design passes, for
+      example "a claimed job is no longer in Redis".
