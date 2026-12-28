@@ -17,5 +17,7 @@ before you write or edit prose.
 
 - Do not add a rule, remove a rule, or change a rule's behavior without a request.
 - The skill targets Claude Code and OpenCode. Do not mention other agents.
+- Keep the skill and the primer independent of the agent that loads them. Put setup that is
+  specific to one agent in the README.
 - Keep the trigger conditions in the `description` of the skill. OpenCode does not show
   `when_to_use` to the model.

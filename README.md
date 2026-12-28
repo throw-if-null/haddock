@@ -26,13 +26,19 @@ Simplified Technical English. It does not implement that standard.
 | `skills/doc-maintenance/SKILL.md` | The workflow and the rules. |
 | `skills/doc-maintenance/examples/maintenance.md` | Maintenance decisions, with the text before and after. |
 | `skills/doc-maintenance/examples/rewrites.md` | Sentence rewrites for the writing style. |
-| `snippets/CLAUDE.md` | The primer: a summary that directs the agent to apply the skill to every code change. |
+| `snippets/primer.md` | The primer: a summary that directs the agent to apply the skill to every code change. |
 | `hooks/hooks.json` | The Claude Code `SessionStart` hook that prints the primer into the session context. |
 | `evals/` | The eval cases for `claude plugin eval`. |
 
 `.claude-plugin/` holds the plugin manifest and the marketplace file.
 
-## Install in Claude Code as a plugin
+## Install
+
+Claude Code and OpenCode load the same skill and the same primer. A task that asks only for
+a code change does not reliably match the description of the skill. The primer directs the
+agent to apply the skill to every code change, so install both.
+
+### Claude Code
 
 The repository is a Claude Code plugin and its own marketplace. Add the marketplace once,
 then install the plugin:
@@ -42,63 +48,57 @@ then install the plugin:
 /plugin install haddock@throw-if-null
 ```
 
-Claude Code loads the skill when a task matches its description, and
-`/haddock:doc-maintenance` loads it on demand. A task that asks only for a code change does
-not reliably match the description. The plugin's `SessionStart` hook therefore prints the
-primer into the context of each session, including a session that resumes or compacts. The
-primer directs Claude to apply the skill to every code change.
+`/haddock:doc-maintenance` loads the skill on demand. The plugin's `SessionStart` hook prints
+the primer into the context of each session, including a session that resumes or compacts.
 
 To try the plugin without installing it, start a session with
 `claude --plugin-dir /path/to/haddock`.
 
-## Install in Claude Code by hand
+### OpenCode
 
-Clone the repository, then link the skill into the directory that Claude Code scans for
-personal skills:
-
-```bash
-git clone https://github.com/throw-if-null/haddock.git ~/.local/share/haddock
-ln -s ~/.local/share/haddock/skills/doc-maintenance ~/.claude/skills/doc-maintenance
-```
-
-`/doc-maintenance` then loads the skill on demand, and `/skills` lists it.
-
-To install the skill for one project instead, link it into the project's `.claude/skills/`
-directory.
-
-The install by hand does not install the hook. Append the primer to the `CLAUDE.md` of each
-project that uses the skill instead:
-
-```bash
-cat ~/.local/share/haddock/snippets/CLAUDE.md >> CLAUDE.md
-```
-
-## Install in OpenCode
-
-Clone the repository, then link the skill into the directory that OpenCode scans for
-global skills:
+Clone the repository, then link the skill into `~/.agents/skills/`, the shared directory for
+agent skills:
 
 ```bash
 git clone https://github.com/throw-if-null/haddock.git ~/.local/share/haddock
-mkdir -p ~/.config/opencode/skills
-ln -s ~/.local/share/haddock/skills/doc-maintenance ~/.config/opencode/skills/doc-maintenance
+mkdir -p ~/.agents/skills
+ln -s ~/.local/share/haddock/skills/doc-maintenance ~/.agents/skills/doc-maintenance
 ```
 
-OpenCode also scans `~/.claude/skills/`. Skip the link when the skill is already linked
-there.
-
-OpenCode does not run the `SessionStart` hook. Add the primer to `instructions` in
-`~/.config/opencode/opencode.json` instead:
+Add the primer to `instructions` in `~/.config/opencode/opencode.json`:
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": ["~/.local/share/haddock/snippets/CLAUDE.md"]
+  "instructions": ["~/.local/share/haddock/snippets/primer.md"]
 }
 ```
 
 OpenCode then adds the primer to the system prompt of each session. Restart OpenCode after
 the change.
+
+### Claude Code without the plugin
+
+Claude Code does not scan `~/.agents/skills/`. After the clone and the link from the
+[OpenCode](#opencode) section, link the skill into the directory that Claude Code scans:
+
+```bash
+mkdir -p ~/.claude/skills
+ln -s ~/.agents/skills/doc-maintenance ~/.claude/skills/doc-maintenance
+```
+
+`/doc-maintenance` then loads the skill on demand, and `/skills` lists it. Do not combine
+this link with the plugin. Claude Code would list the skill twice.
+
+To install the skill for one project instead, link it into the project's `.claude/skills/`
+directory.
+
+The link does not install the hook. Append the primer to the `CLAUDE.md` of each project
+that uses the skill instead:
+
+```bash
+cat ~/.local/share/haddock/snippets/primer.md >> CLAUDE.md
+```
 
 ## Evaluate the skill
 
